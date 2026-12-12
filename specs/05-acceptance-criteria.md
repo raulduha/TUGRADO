@@ -57,9 +57,13 @@ Una corrección de resultado conserva el original, el resultado corregido, el mo
 El estudiante puede elegir una o más materias y subtemas. Todas las preguntas de la sesión deben pertenecer al alcance seleccionado y estar aprobadas.
 
 ## AC-019 — Plan original de estudio
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 Con fecha de examen, programa y disponibilidad, el sistema genera un plan con actividades fechadas, carga estimada y cobertura del programa. Los datos y supuestos relevantes deben ser visibles. El plan muestra tareas completadas, pendientes y atrasadas, y alertas de riesgo cuando la carga pendiente no parezca compatible con el tiempo restante. No promete aprobación.
 
 ## AC-020 — Actualización adaptativa del plan
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 Cuando cambian los resultados o el progreso, el sistema puede generar una revisión adaptativa. El plan original se mantiene visible y las modificaciones quedan identificadas con fecha y causa.
 
 ## AC-021 — RAG y trazabilidad de fuentes
@@ -72,7 +76,7 @@ El estudiante puede completar el flujo de pregunta, respuesta hablada, transcrip
 El sistema evita reprocesar documentos y evaluaciones sin necesidad, registra consumo medible cuando esté disponible y aplica límites configurados. No se permite que solicitudes duplicadas generen costos repetidos evitables.
 
 ## AC-024 — Responsive
-Los flujos principales de estudio, voz, temporizadores, resultados, selección de materias, calendario y reportes son utilizables en móvil, tablet y escritorio.
+Los flujos principales de estudio, voz, temporizadores, resultados, selección de materias y reportes son utilizables en móvil, tablet y escritorio.
 
 ## AC-025 — Revisión humana de contenido generado por IA
 Una propuesta de pregunta, alternativa, respuesta de referencia o explicación generada por IA se registra como borrador, queda marcada como generada por IA y no se publica hasta que un administrador autorizado apruebe la versión exacta. Complementa AC-004 y AC-012.
@@ -126,15 +130,21 @@ Un usuario puede ingresar con Google; si su correo verificado ya tiene cuenta, e
 Una cuenta con acceso de cortesía vigente entra al panel y al estudio sin suscripción. Otorgarlo exige una cuenta existente, motivo y responsable; repetirlo no crea un segundo acceso. Al revocarlo la cuenta pierde el acceso y el registro se conserva con su fecha de revocación.
 
 ## AC-042 — Rachas
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 La primera visita del día suma un día a la racha y muestra una celebración una sola vez; volver el mismo día no suma ni repite la celebración. Un día sin entrar reinicia la racha actual y se conserva la mejor. Los días se cuentan en hora de Chile.
 
 ## AC-043 — Recordatorio por correo
+> **Por confirmar** si entra en el MVP (2026-12-12, ver README «Pendientes explícitos»).
+
 Un estudiante con acceso que lleva 2 días sin entrar recibe un solo recordatorio; no recibe otro hasta volver a entrar y ausentarse de nuevo. Quien se da de baja no recibe más, y el enlace de baja sirve más de una vez. No reciben recordatorios quienes no tienen acceso. La tarea rechaza llamadas sin la clave correcta.
 
 ## AC-044 — Importación del banco de preguntas
 Un administrador descarga la plantilla vacía o el banco actual (una fila por pregunta, con su id y estado), lo modifica y lo vuelve a subir. Si alguna fila es inválida, o trae un id que no existe, no se aplica ninguna y se informa cada fila con su error. Si todas son válidas: cada fila sin id crea una pregunta con su versión 1 en borrador; cada fila con id cuyo contenido cambió crea la versión siguiente en borrador, sin modificar ni despublicar las anteriores; cada fila marcada para retirar retira todas las versiones vigentes de esa pregunta, sin borrarlas; las filas sin cambios no hacen nada. Quitar una fila de la planilla no retira la pregunta. Una pregunta solo aparece en la práctica cuando otro administrador la aprueba y la publica, y la práctica no envía la respuesta correcta antes de que el estudiante responda.
 
 ## AC-045 — Ruta de estudio
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 El estudiante con acceso ve una unidad por materia con lecciones de al menos cinco preguntas publicadas (subtemas consecutivos), en el orden en que se cargaron al banco. Solo entran preguntas publicadas. Una lección queda completa al responder todas sus preguntas; sus estrellas son 3 si acertó todas en su último intento, 2 si acertó al menos el 80 % y 1 en otro caso, y cada respuesta correcta suma 10 XP. La lección siguiente de la unidad se desbloquea al completar la anterior. Al jugar una lección, la respuesta correcta llega del backend solo después de responder (como en AC-044).
 
 ## AC-046 — Administración de preguntas desde el panel
@@ -142,16 +152,30 @@ Un administrador crea una pregunta desde un formulario y queda como versión 1 e
 
 
 ## AC-047 — Plan diario y repaso espaciado
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 Sin fecha de examen ni meta, la ruta pide configurarlas y no muestra cuenta regresiva ni meta sugerida. Con fecha, `GET /study/today` informa los días que faltan y la meta sugerida (por dominar ÷ días, mínimo 5); una fecha pasada o a más de 3 años se rechaza. Las respuestas cuentan para el día de Chile en que se dieron (una a las 23:00 cuenta para ese día aunque en UTC ya sea el siguiente). Una pregunta fallada aparece en `GET /practice/review` recién al día siguiente, sin revelar la respuesta; acertarla la saca del repaso hasta 3 días después, y tras cuatro aciertos seguidos ya no vuelve. La ruta informa por unidad cuántas preguntas domina el estudiante sobre el total publicado. Sin acceso al estudio, estos endpoints responden 402.
 
 ## AC-048 — Créditos de interrogación oral
-Un estudiante de Litigante con 20 minutos de saldo no puede iniciar una interrogación de 30 minutos: el backend responde con un error de saldo insuficiente sin crear la sesión. Al terminar una interrogación de 25 minutos reservados en la que habló 18, el saldo baja exactamente 18 minutos. Si la sesión termina por una falla técnica, el saldo vuelve al valor anterior. Dos inicios simultáneos no pueden reservar más que el saldo disponible. Al renovarse el periodo, el saldo vuelve al cupo del plan sin sumar lo no usado. La pantalla muestra el saldo restante y la fecha de renovación, con aviso al 80 % de uso.
+Un estudiante con 20 minutos de saldo no puede iniciar una interrogación de 30 minutos: el backend responde con un error de saldo insuficiente sin crear la sesión. Al terminar una interrogación de 25 minutos reservados en la que habló 18, el saldo baja exactamente 18 minutos. Si la sesión termina por una falla técnica, el saldo vuelve al valor anterior. Dos inicios simultáneos no pueden reservar más que el saldo disponible. Al renovarse el periodo, el saldo vuelve al cupo del plan sin sumar lo no usado. La pantalla muestra el saldo restante y la fecha de renovación, con aviso al 80 % de uso.
 
 ## AC-049 — Prueba cronometrada y flashcards
+> **MVP** (2026-12-12): la parte de flashcards entra; la prueba cronometrada está por confirmar.
+
 `GET /practice/exam` entrega solo preguntas publicadas, sin la respuesta correcta ni la explicación, y respeta el filtro por materia. Al entregar una prueba con una respuesta correcta, una incorrecta, una sin responder y una con alternativa inexistente, el resultado es 1 de 4, se registran exactamente dos intentos y la incorrecta aparece en el repaso al día siguiente. Las flashcards ordenan primero lo que toca repasar, luego lo pendiente y al final lo dominado, y pedirlas no registra intentos. Sin acceso al estudio, ambos endpoints responden 402.
 
 ## AC-050 — Glosario y rosco legal
+> **MVP** (2026-12-12): el glosario y el rosco entran como modo «Definiciones» (FR-041).
+
 Quien carga los términos no puede aprobarlos ni publicarlos; un término aprobado sin publicar no aparece en el rosco. Un término vigente no puede cargarse dos veces en la misma materia. El rosco entrega una letra por término publicado, sin la respuesta, y un término que empieza con una letra nunca queda usado en otra letra que solo lo contiene. «La tradicion» se acepta como respuesta de «Tradición». Un término retirado sale del rosco y su corrección responde 404. Sin acceso al estudio el rosco responde 402, y el glosario solo lo administran administradores.
 
 ## AC-051 — Ranking mensual voluntario
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 Sin inscribirse, el estudiante no aparece en el ranking. Inscrito con un apodo, aparece con la experiencia de las respuestas correctas del mes en curso (las de meses anteriores no cuentan) y nunca con su correo. Un apodo con «@» se rechaza y dos personas no pueden usar el mismo apodo sin distinguir mayúsculas. Al salir, desaparece del ranking.
+
+## AC-052 — Solo cinco modos de estudio
+Un estudiante con acceso puede entrar a interrogación con IA, flashcards, alternativas, definiciones y plazos de Procesal, y la aplicación no le ofrece ningún otro modo ni enlaces a funciones fuera del MVP (FR-040). Los modos aún no construidos se muestran como no disponibles o no se muestran; nunca con datos de ejemplo presentados como reales.
+
+## AC-053 — Contenido de definiciones y plazos
+Definiciones y plazos de Procesal solo muestran contenido publicado, aprobado por una persona distinta de quien lo cargó, y cada elemento muestra su fuente (FR-041, FR-042). Los criterios de cada mecánica se definirán cuando se decida.

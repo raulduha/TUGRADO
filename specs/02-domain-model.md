@@ -2,6 +2,10 @@
 
 Este modelo es lógico y no prescribe todavía un motor de base de datos.
 
+## Alcance del MVP (2026-12-12)
+
+El MVP tiene cinco modos de estudio (FR-040). `StudyPlan`, `StudyPlanRevision`, `StudyTask` y `ActivityDay` pertenecen a funciones fuera del MVP; `ReminderState` está por confirmar. Las entidades de «Plazos de Procesal» (FR-042) y las que pida «Definiciones» (FR-041) no están definidas todavía.
+
 ## Entidades
 
 - **User**: identidad, estado y datos de perfil mínimos.
@@ -56,6 +60,8 @@ La solicitud de extensión concede 60 segundos únicamente si el backend la acep
 `pending`, `under_review`, `resolved`, `rejected`.
 
 ### StudyTask
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 `scheduled`, `in_progress`, `completed`, `overdue`, `skipped`.
 
 ## Reglas de integridad
@@ -71,6 +77,6 @@ La solicitud de extensión concede 60 segundos únicamente si el backend la acep
 9. El modo `at_simulation_end` impide mostrar retroalimentación académica antes del cierre de la sesión.
 10. Las transcripciones y evaluaciones se conservan 12 meses; el audio original no se persiste y el audio temporal se elimina al terminar la transcripción.
 11. Los resultados no pueden editarse directamente por el estudiante. Las correcciones administrativas mantienen el resultado original y trazabilidad.
-12. El plan adaptativo no sobrescribe el plan original; genera revisiones identificables.
+12. (Fuera del MVP) El plan adaptativo no sobrescribe el plan original; genera revisiones identificables.
 13. El índice RAG debe permitir reconstruir qué documentos y fragmentos se utilizaron para una evaluación o explicación relevante.
 14. Los registros de uso de IA no deben incluir audio original ni datos personales innecesarios.

@@ -1,5 +1,28 @@
 # Requisitos funcionales y reglas de negocio
 
+## 0. Alcance del MVP
+
+### FR-040 — Cinco modos de estudio
+Decidido el 2026-12-12. El estudiante tiene exactamente cinco modos de estudio; el resto de las funciones de estudio sale del producto.
+
+| Modo | Qué es | Requisitos relacionados |
+|---|---|---|
+| Interrogación con IA | Preguntas orales evaluadas por IA | FR-007 a FR-012b, FR-021 a FR-024, FR-036 |
+| Flashcards | Repaso de tarjetas del banco publicado | FR-037 (parte de flashcards) |
+| Alternativas | Práctica de preguntas de alternativas | FR-006 |
+| Definiciones | Estudio de términos jurídicos | FR-041 |
+| Plazos de Procesal | Estudio de los plazos del derecho procesal | FR-042 |
+
+El producto debe ser lo más simple posible de usar y apoyarse en la IA: pocas opciones y una acción principal por pantalla. No incluye un modo de estudio adicional sin una decisión nueva. La interrogación con IA conserva por ahora sus opciones actuales (alcance, límites, modo de retroalimentación, extensión y pausa).
+
+Autenticación, suscripción y acceso, administración y revisión de contenido, reportes, correcciones y comentarios no son modos de estudio: se mantienen mientras no se decida otra cosa.
+
+### FR-041 — Definiciones
+El estudiante estudia términos jurídicos con su definición y su fuente. Solo usa términos publicados con el flujo editorial de FR-038 (quien carga no aprueba). Por ahora el modo es el que ya existe: el rosco legal sobre el glosario (FR-038). Se iterará después.
+
+### FR-042 — Plazos de Procesal
+El estudiante estudia los plazos del derecho procesal. El contenido sigue las mismas reglas de revisión y publicación que el resto (FR-014) y debe conservar su fuente (FR-015). La mecánica del modo, el formato del contenido y quién lo redacta están pendientes; no existe implementación.
+
 ## 1. Usuarios y permisos
 
 ### FR-001 — Autenticación y perfil
@@ -11,7 +34,7 @@ Además del correo y contraseña, el usuario puede ingresar con su cuenta de Goo
 ### FR-002 — Roles
 El sistema debe incluir, como mínimo, los roles `student` y `administrator`.
 
-- `student`: puede estudiar contenido aprobado, configurar sesiones, responder preguntas, revisar sus resultados, gestionar su plan de estudio y reportar contenido o evaluaciones.
+- `student`: puede estudiar contenido aprobado, configurar sesiones, responder preguntas, revisar sus resultados, gestionar su plan de estudio (fuera del MVP, FR-040) y reportar contenido o evaluaciones.
 - `administrator`: puede gestionar usuarios, estructura académica, fuentes, preguntas, versiones, revisiones, publicación y reportes de estudiantes; puede corregir resultados únicamente mediante un flujo auditado.
 
 No existe un rol `editor` en el MVP. Dentro de `administrator` rige la separación entre autor y aprobador (ver FR-014).
@@ -32,6 +55,8 @@ Antes de una sesión, el estudiante puede elegir una materia, uno o más subtema
 ## 3. Práctica
 
 ### FR-006 — Preguntas de alternativas
+> **MVP** (2026-12-12): se mantiene la práctica de alternativas con retroalimentación. La ruta de estudio (unidades, lecciones, estrellas y XP) queda **fuera del MVP** (ver FR-040) y sigue implementada en el código. La guía pública del temario está **por confirmar**.
+
 El estudiante puede responder preguntas de alternativas y recibir retroalimentación inmediata en este modo. Si la respuesta es incorrecta, el sistema muestra la alternativa correcta y una explicación aprobada.
 
 La práctica se organiza en una ruta de estudio: cada materia es una unidad y sus subtemas se agrupan en lecciones cortas, en el orden del temario con que se cargó el banco. Cada lección se desbloquea al completar la anterior dentro de su unidad (los administradores pueden abrir cualquiera), y muestra estrellas según los aciertos del último intento y experiencia (XP) por respuesta correcta. El avance se calcula en el backend con las respuestas registradas; nunca se muestra avance inventado. Una guía pública resume qué entra en el examen de grado (las cédulas oficiales y sus temas) con enlace a la fuente.
@@ -99,9 +124,13 @@ Los puntajes agregados de una sesión se derivan del resultado vigente de cada e
 ## 7. Plan de estudio
 
 ### FR-019 — Plan original
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 El estudiante puede generar un plan hasta la fecha de su examen, considerando programa exigido, disponibilidad semanal, tiempo restante, progreso conocido y áreas que debe reforzar. El plan original debe quedar guardado como línea base.
 
 ### FR-020 — Plan adaptativo
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 Los resultados de preguntas y simulaciones pueden actualizar las recomendaciones y la distribución futura de actividades. El sistema conserva el plan original y muestra las modificaciones adaptativas, su fecha y una explicación breve de los factores que las motivaron.
 
 El plan debe mostrar tareas completadas, pendientes y atrasadas, cobertura estimada del programa y alertas de riesgo cuando la carga pendiente no parezca compatible con el tiempo restante. No debe garantizar aprobación.
@@ -123,7 +152,7 @@ Se deben reutilizar preguntas y respuestas aprobadas, indexar documentos cuando 
 ## 9. Experiencia responsive
 
 ### FR-025 — Diseño adaptable
-La experiencia de estudiante y administración debe funcionar en móvil, tablet y escritorio desde la primera versión. Deben ser utilizables la lectura de preguntas, grabación de voz, temporizadores, resultados, selección de materias, calendario, progreso y reportes. Deben contemplarse permisos de micrófono, errores de red y reconexión. Debe existir una alternativa textual al uso de voz, y los flujos deben ser accesibles (teclado, lectores de pantalla y contraste suficiente).
+La experiencia de estudiante y administración debe funcionar en móvil, tablet y escritorio desde la primera versión. Deben ser utilizables la lectura de preguntas, grabación de voz, temporizadores, resultados, selección de materias y reportes. Deben contemplarse permisos de micrófono, errores de red y reconexión. Debe existir una alternativa textual al uso de voz, y los flujos deben ser accesibles (teclado, lectores de pantalla y contraste suficiente).
 
 ## 10. Seguridad, historial y trazabilidad
 
@@ -153,22 +182,34 @@ El estudiante puede cancelar su suscripción desde la aplicación; el backend la
 El equipo puede dar acceso sin suscripción a una cuenta específica (por ejemplo, cuentas de prueba) desde el CLI del backend, indicando el motivo y quién lo otorga. A lo más hay un acceso vigente por cuenta. Revocarlo registra la fecha y conserva el historial.
 
 ### FR-033 — Rachas
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 Cada día (hora de Chile) en que el estudiante entra al panel queda registrado. El panel muestra la racha actual de días seguidos, la mejor racha y los últimos 7 días, y celebra la primera visita del día. La racha mide constancia de uso; no es una medida de desempeño ni promete aprobar el examen.
 
 ### FR-034 — Recordatorio por correo
+> **Por confirmar** si entra en el MVP (2026-12-12, ver README «Pendientes explícitos»).
+
 Una vez al día, el sistema escribe a cada estudiante con acceso al estudio que lleva 2 días o más sin entrar: un solo correo por ausencia, que no se repite hasta que vuelva a entrar. El correo anima sin prometer la aprobación del examen e incluye un enlace para darse de baja de estos recordatorios sin iniciar sesión. La tarea la ejecuta Vercel Cron con una clave (`CRON_SECRET`); sin la clave, los recordatorios quedan desactivados.
 
 ### FR-035 — Plan diario, repaso de errores y preparación por cédula
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 En la ruta de estudio, el estudiante con acceso puede indicar la fecha de su examen (entre hoy y 3 años más) y una meta diaria de preguntas (10, 20 o 30), o pedir que la app la calcule: las preguntas publicadas que aún no domina divididas por los días que faltan, con un mínimo de 5. «Domina» una pregunta si acertó su último intento. La tarjeta «Hoy» muestra la cuenta regresiva, las preguntas respondidas hoy (días en hora de Chile) contra la meta y, primero, los errores que toca repasar. Una pregunta fallada vuelve al repaso al día siguiente; cada acierto en el repaso alarga la espera (3, 7 y 14 días) y tras cuatro aciertos seguidos sale del repaso; un nuevo error lo reinicia. Cada unidad muestra su preparación: el porcentaje de sus preguntas publicadas que el estudiante domina. Todo se calcula con las respuestas registradas; sin datos no se muestran cifras inventadas. Ni la universidad ni la electiva se eligen: todos estudian las mismas materias, y la ruta y la meta cuentan todas las publicadas.
 
 ### FR-036 — Créditos de interrogación oral
-Cada plan con interrogación oral incluye un cupo mensual de minutos (`docs/planes.md`: Litigante 7 h, Toga 15 h; Procurador, ninguno). El backend lleva un registro de solo adición de los minutos asignados y consumidos por estudiante y por periodo de facturación, y es la única autoridad sobre el saldo. Antes de iniciar una interrogación, el backend reserva el tiempo máximo de la sesión; si el saldo no alcanza, la rechaza con un error claro. Al terminar, cobra los minutos realmente usados y libera el resto. Una falla técnica no consume créditos. El saldo no se acumula al periodo siguiente. El estudiante ve siempre cuántos minutos le quedan y cuándo se renuevan, con un aviso al llegar al 80 %. Los cupos son configuración.
+Cada plan con interrogación oral incluye un cupo mensual de minutos (los planes están por definir, `docs/planes.md`). El backend lleva un registro de solo adición de los minutos asignados y consumidos por estudiante y por periodo de facturación, y es la única autoridad sobre el saldo. Antes de iniciar una interrogación, el backend reserva el tiempo máximo de la sesión; si el saldo no alcanza, la rechaza con un error claro. Al terminar, cobra los minutos realmente usados y libera el resto. Una falla técnica no consume créditos. El saldo no se acumula al periodo siguiente. El estudiante ve siempre cuántos minutos le quedan y cuándo se renuevan, con un aviso al llegar al 80 %. Los cupos son configuración.
 
 ### FR-037 — Prueba cronometrada y flashcards
+> **MVP** (2026-12-12): las flashcards entran en el MVP. La prueba cronometrada está **por confirmar** (ver README «Pendientes explícitos»). El orden de las flashcards sigue usando el repaso espaciado de FR-035, aunque el plan diario salga.
+
 El estudiante con acceso puede rendir una prueba de 10, 20 o 40 preguntas publicadas al azar, de una materia o de todas, con 90 segundos por pregunta. Las preguntas llegan sin respuesta; al entregar (o al acabarse el tiempo, que lleva la pantalla y es solo orientativo) el backend corrige todo, registra como intento solo las respondidas (cuentan para la ruta, las estrellas y el repaso) y devuelve la correcta, la explicación y la fuente de cada una, y los aciertos por subtema ordenados de menor a mayor. También puede repasar con flashcards del banco publicado: primero las que toca repasar hoy, luego las que no domina y al final las dominadas; las flashcards muestran la respuesta y no registran intentos.
 
 ### FR-038 — Glosario y rosco legal
+> **MVP** (2026-12-12): el glosario y el rosco son, por ahora, el modo «Definiciones» (FR-041).
+
 Los administradores cargan términos jurídicos (materia, término, definición y fuente) con una planilla; entran en borrador y otro administrador distinto de quien los cargó los aprueba y luego los publica (aprobar y publicar quedan con responsable y fecha). Retirar un término lo saca del juego sin borrarlo. El estudiante con acceso juega un rosco de 3 minutos: por cada letra recibe la definición de un término publicado que empieza con ella o, si no hay, que la contiene; puede responder o decir «pasapalabra» y volver en la siguiente vuelta. La respuesta se compara sin mayúsculas, tildes ni artículo inicial, y el término se revela al corregir o al terminar. El rosco no registra intentos.
 
 ### FR-039 — Ranking mensual voluntario
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 El estudiante puede inscribirse en el ranking del mes con un apodo único de 3 a 24 caracteres, sin correo; solo aparecen quienes se inscriben y solo se muestra el apodo. El ranking ordena por la experiencia ganada en el mes en curso (hora de Chile, 10 XP por respuesta correcta) y muestra los primeros puestos y la posición propia. Salir del ranking es inmediato. Mide constancia de práctica, no promete aprobar el examen.

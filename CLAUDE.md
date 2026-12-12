@@ -10,6 +10,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Hay especificaciones, backend (FastAPI + Python 3.12 con uv: autenticación, suscripción, comentarios, dominio y persistencia de la simulación) y frontend (Next.js 16), desplegados en apruebatuexamen.cl. Producción, variables y despliegue: `docs/despliegue.md`. La simulación todavía no tiene endpoints; `/simulacion` y `/plan` son vistas previas con datos de ejemplo. El banco de preguntas se describe en la sección «Banco de preguntas» más abajo; alimenta `/practica` y la ruta de estudio `/ruta`, y el panel admin está en `/admin/preguntas`. `/temario` es la guía pública de las cédulas (`frontend/src/lib/temario.ts`).
 
+**Alcance del MVP (2026-12-12):** solo interrogación con IA, flashcards, alternativas, definiciones y plazos de Procesal (FR-040). Las specs ya lo dicen; el código descrito aquí todavía tiene las demás funciones (ruta, plan, rachas, ranking…).
+
 ## Entorno local (Docker)
 
 ```sh

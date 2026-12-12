@@ -71,6 +71,8 @@ Una tarea no se considera terminada solo porque el código compila. Debe superar
 - Los cambios de contenido siguen versionado y revisión.
 
 ## Gate 9 — Plan de estudio
+> **No aplica al MVP** (2026-12-12): el plan de estudio quedó fuera (FR-040).
+
 
 - Se valida el plan original contra fecha de examen, programa y disponibilidad.
 - Los cálculos de fechas y cargas usan reglas deterministas.
@@ -80,8 +82,9 @@ Una tarea no se considera terminada solo porque el código compila. Debe superar
 
 ## Gate 10 — Responsive y accesibilidad
 
+- Las pantallas se diseñan primero para escritorio y se comprueban en móvil y tablet antes de darlas por terminadas.
 - Se prueban flujos críticos en viewport móvil, tablet y escritorio.
-- Grabación, temporizador, respuesta, reconexión, calendario y revisión de resultados son utilizables en móvil.
+- Grabación, temporizador, respuesta, reconexión y revisión de resultados son utilizables en móvil.
 - Existe una alternativa textual al flujo de voz.
 
 ## Gate 11 — Costo y rendimiento

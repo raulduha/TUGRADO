@@ -18,6 +18,8 @@ La arquitectura debe permitir añadir conversación en tiempo real en una fase f
 - La desconexión se detecta con latido cada 10 s y caída a los 30 s; la sesión se recupera dentro de 30 minutos. Una grabación en curso o sin transcribir se descarta y se vuelve a grabar.
 
 ## Planificación de estudio
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 
 La aplicación genera un plan original desde la fecha del examen, el programa, la disponibilidad y el progreso conocido. Los resultados posteriores permiten crear revisiones adaptativas, sin borrar el plan original. El estudiante debe poder comparar objetivo original y progreso real, consultar tareas vencidas y recibir alertas de riesgo de cobertura.
 
@@ -40,4 +42,4 @@ Los documentos deben revisarse en cuanto a procedencia, integridad y metadatos a
 
 ## Responsive
 
-El diseño adaptable es parte del MVP. Deben probarse en móvil la lectura de preguntas, selección de alternativas, captura de voz, visualización de tiempo, reconexión, calendario y revisión de resultados. La experiencia no debe depender exclusivamente de voz.
+El diseño adaptable es parte del MVP. Deben probarse en móvil la lectura de preguntas, selección de alternativas, captura de voz, visualización de tiempo, reconexión y revisión de resultados. La experiencia no debe depender exclusivamente de voz.

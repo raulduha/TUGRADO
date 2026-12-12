@@ -4,6 +4,13 @@ Este paquete consolida las decisiones confirmadas más recientes en los document
 
 ## Decisiones confirmadas
 
+**Alcance del MVP (2026-12-12)**
+
+- El MVP tiene cinco modos de estudio: interrogación con IA, flashcards, alternativas, definiciones y plazos de Procesal. El resto de las funciones de estudio se saca del producto (FR-040).
+- Producto lo más simple posible y apoyado en la IA: pocas opciones y una acción principal por pantalla.
+- Se conserva la marca (azul, crema, Geist, Apruvi), más limpia; Apruvi es la cara de la IA; se diseña primero para escritorio. Detalle en `motion.md`.
+- Las especificaciones ya describen este alcance; **el código todavía no**: lo que está fuera sigue implementado y desplegado.
+
 **Producto y reglas de negocio**
 
 - Jurisdicción configurable; cada materia tiene sus propios subtemas.
@@ -18,7 +25,7 @@ Este paquete consolida las decisiones confirmadas más recientes en los document
 - Pausa voluntaria: solo entre preguntas (sin pregunta activa), de hasta 30 segundos y una vez por simulación. Al vencer, el reloj se reanuda automáticamente.
 - Un administrador solo puede corregir un resultado a partir de un reporte vinculado. La corrección conserva el original.
 - El estudiante puede reportar preguntas o evaluaciones; un administrador revisa el reporte. Toda corrección debe mantener trazabilidad.
-- El plan de estudio conserva un plan original y permite recalcularlo adaptativamente. La prioridad se calcula con una regla determinista: peso de la materia en el programa × brecha de desempeño reciente.
+- *(Fuera del MVP desde el 2026-12-12)* El plan de estudio conserva un plan original y permite recalcularlo adaptativamente. La prioridad se calcula con una regla determinista: peso de la materia en el programa × brecha de desempeño reciente.
 - Voz por turnos en el MVP, con arquitectura preparada para voz en tiempo real en una etapa posterior.
 - La evaluación oral usa una escala de 1 a 7. No es una calificación académica oficial.
 - Se conservan transcripciones y resultados durante 12 meses; el audio original no se conserva. El audio temporal se elimina al terminar la transcripción, con un tope de seguridad de 1 hora para restos.
@@ -30,7 +37,7 @@ Este paquete consolida las decisiones confirmadas más recientes en los document
 - Cuentas: contraseña de mínimo 12 caracteres con hash Argon2id, sin reglas de composición y con bloqueo de contraseñas comunes; correo verificado antes de usar la cuenta; recuperación con enlace de un solo uso que caduca a los 30 minutos.
 - Escala 1 a 7: cada criterio se puntúa de 0 a 100, se pondera según la rúbrica y el total se convierte linealmente a 1,0–7,0 con un decimal.
 - Eliminación a solicitud: el estudiante la pide desde su perfil y se borran transcripciones y resultados en un máximo de 30 días, conservando solo un registro de auditoría sin contenido.
-- La interfaz debe ser responsive desde la primera versión.
+- La interfaz debe ser responsive desde la primera versión; el diseño parte por escritorio.
 - Suscripción mensual con Flow (cliente con tarjeta registrada y suscripción a un plan; Mercado Pago sigue disponible por configuración): $9.990 CLP al mes, con 14 días de prueba gratis. El estudiante paga en la página de Mercado Pago; la aplicación nunca recibe ni guarda datos de tarjeta. Sin acceso, después de iniciar sesión el estudiante va directo a la suscripción: para entrar al panel y estudiar debe iniciar la prueba gratis en Mercado Pago, que pide un medio de pago. Sin acceso solo puede administrar su cuenta, suscribirse y enviar comentarios. Los administradores no requieren suscripción, y el equipo puede dar acceso de cortesía sin suscripción a cuentas específicas (por ejemplo, de prueba) desde el CLI, con motivo, responsable y fecha; revocarlo no borra el registro. Precio y días de prueba son configuración.
 
 **Stack e infraestructura**
@@ -74,5 +81,10 @@ Lista única de decisiones abiertas. No se deben inventar valores para ellas.
 5. Acceso tras cancelar la suscripción: si se mantiene hasta el fin del periodo pagado o termina de inmediato. Mientras no se decida, el acceso existe solo mientras Mercado Pago informa la suscripción como `authorized`.
 6. Credenciales de Flow, el proveedor elegido para la suscripción (claves del sandbox y de producción y el plan mensual con su URL de callback), y validar en el sandbox que la prueba gratis no cobra y cómo llega el aviso de cada cobro. Mercado Pago queda disponible por configuración.
 7. Obligaciones tributarias y de consumidor del cobro (boleta electrónica, derecho a retracto, reembolsos): requieren revisión con un asesor antes de cobrar.
+8. Alcance del MVP, confirmar qué más sale: rutas, lecciones, estrellas, XP, plan diario, plan de estudio, rachas y ranking se marcaron fuera por no ser uno de los cinco modos. Sin decidir: prueba cronometrada, recordatorios por correo y la guía pública del temario.
+9. ~~«Definiciones»~~ Resuelto el 2026-12-12: por ahora es lo que ya existe (rosco sobre el glosario); se iterará después.
+10. «Plazos de Procesal»: mecánica, formato del contenido, quién lo redacta y lo revisa, y sus fuentes. Se verá más adelante.
+11. ~~Opciones de la interrogación con IA~~ Resuelto el 2026-12-12: se mantienen las actuales; se cambiarán después.
+12. Planes (`docs/planes.md`): quedaron vacíos el 2026-12-12. Faltan nombres, precios, contenidos y cupos de interrogación.
 
 Los parámetros ya decididos (extensiones, ventana de recuperación, latido, pausa, retención, cuotas) se implementan como configuración con el valor confirmado, no como constantes en el código.
