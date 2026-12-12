@@ -246,3 +246,11 @@ Se añadieron AC-028 a AC-031 y reglas en los gates 2, 3 y 5.
 - Glosario inicial de Civil y Procesal (52 términos) en `banco-preguntas/glosario.py` → `salida/glosario-civil-procesal.xlsx`, redactado por el asistente: el abogado del equipo debe revisarlo antes de publicarlo en producción.
 - Ranking mensual voluntario con apodo (`ranking_profile`, FR-039, AC-051), en la ruta. Sin moneda propia: ordena por XP del mes.
 - Casos queda pendiente: requiere casos redactados y revisados por el abogado.
+
+## AG. MVP de cinco modos y diseño más limpio (2026-12-12)
+
+- Decisión del usuario: el MVP queda con interrogación con IA, flashcards, alternativas, definiciones y plazos de Procesal; «el resto lo sacaremos, es mucho ruido». Quiere un software más «AI native», lo más fácil posible y con menos opciones.
+- Especificaciones: FR-040 a FR-042, AC-052 y AC-053. Lo que no es uno de los cinco modos se marcó «Fuera del MVP» o «Por confirmar» sin borrarlo ni renumerar. La lista concreta de lo que sale es interpretación del agente y está pendiente de confirmar (README, pendiente 8), igual que la mecánica de definiciones y plazos, las opciones de la interrogación y los planes (pendientes 9 a 12).
+- Diseño: se conserva la marca, más limpia (sin degradados, manchas, cuadros de ícono, nodos de juego ni tarjetas anidadas); Apruvi solo donde habla la IA, con expresiones neutral, piensa, celebra y anima; escritorio primero; colores nuevos de advertencia e información. `motion.md` actualizado; sistema de diseño publicado en Claude Design.
+- El código no cambió. `docs/index.html` es una copia antigua de las specs (no se actualiza desde su creación) y no se tocó.
+- Respuestas del usuario el mismo día: plazos de Procesal se verá después; definiciones queda como está hoy (rosco sobre el glosario) y la interrogación conserva sus opciones, ambas para iterar después; los planes se cambiarán y por ahora `docs/planes.md` queda con la sección de planes vacía (se quitaron también márgenes y proyecciones, que dependían de ellos). El cobro configurado no cambió.

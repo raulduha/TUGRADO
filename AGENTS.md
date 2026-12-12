@@ -6,13 +6,20 @@
 - Antes de implementar, lee los documentos relevantes, identifica ambigüedades y propone cambios a las especificaciones si una regla es incompleta.
 - No inventes requisitos para resolver decisiones pendientes. Registra la pregunta como pendiente y evita codificar una suposición irreversible.
 
+## Alcance del MVP (2026-12-12)
+
+- Solo cinco modos de estudio: interrogación con IA, flashcards, alternativas, definiciones y plazos de Procesal (FR-040). No agregues funciones de estudio, métricas ni gamificación sin una decisión nueva.
+- Lo más simple posible: pocas opciones y una acción principal por pantalla.
+- Lo marcado «Fuera del MVP» en las specs sigue en el código: no lo amplíes, y no lo borres sin que se pida.
+- Antes de diseñar, lee `motion.md`.
+
 ## Stack y límites
 
 - Frontend: Next.js + TypeScript.
 - Backend: FastAPI + Python 3.12 (uv). Base de datos: PostgreSQL con SQLAlchemy y Alembic; RAG con pgvector. Autenticación propia en el backend. Observabilidad con OpenTelemetry. Entorno local con Docker. Frontend en Vercel, base de datos en Neon, archivos en Vercel Blob y cola en PostgreSQL.
 - El backend es la fuente de verdad para permisos, estados de sesión, temporizadores, extensiones, resultados y publicación.
 - Mantén proveedores de IA, transcripción, embeddings y síntesis detrás de interfaces intercambiables.
-- La interfaz debe ser responsive desde la primera versión.
+- La interfaz debe ser responsive desde la primera versión; se diseña primero para escritorio.
 
 ## Reglas de negocio obligatorias
 
@@ -27,7 +34,7 @@
 - Una simulación contiene un solo tipo de pregunta. Quien crea o modifica una versión no puede aprobarla ni publicarla. Las correcciones de resultados exigen un reporte vinculado.
 - Cuotas iniciales: 5 simulaciones orales por día y 100 por mes por usuario. Eliminación a solicitud en un máximo de 30 días. Contraseñas: mínimo 12 caracteres con Argon2id. Escala 1 a 7: conversión lineal ponderada con un decimal.
 - La lista única de decisiones abiertas está en `README.md`. Si una tarea depende de una de ellas, regístrala como pendiente y no la resuelvas por suposición.
-- El plan de estudio conserva una línea base original y genera revisiones adaptativas sin borrar el plan inicial.
+- *(Fuera del MVP)* El plan de estudio conserva una línea base original y genera revisiones adaptativas sin borrar el plan inicial.
 - En el MVP, la voz funciona por turnos. No implementes conversación en tiempo real como requisito inicial; conserva una arquitectura que permita incorporarla después.
 - No persistas el audio original por defecto; conserva transcripciones y resultados 12 meses. Elimina el audio temporal al terminar la transcripción.
 - RAG debe usar fuentes recuperadas y trazables. No inventes citas jurídicas ni afirmes vigencia sin soporte.

@@ -1,5 +1,9 @@
 # Arquitectura propuesta
 
+## Alcance del MVP (2026-12-12)
+
+El MVP tiene cinco modos de estudio (FR-040). La planificación de estudio (§6) queda fuera. La arquitectura de sesiones, voz, RAG y costos sigue vigente para la interrogación con IA.
+
 ## 1. Componentes principales
 
 - **Frontend**: Next.js + TypeScript. Aplicación responsive para escritorio, tablet y móvil.
@@ -65,6 +69,8 @@ La arquitectura debe separar la interfaz de voz y el proveedor para permitir má
 El contenido recuperado se considera material de referencia, no instrucciones para cambiar las reglas de la aplicación. La generación automática de contenido no publica preguntas sin revisión humana.
 
 ## 6. Plan de estudio
+> **Fuera del MVP** (2026-12-12, ver FR-040). Implementado en el código, todavía sin retirar.
+
 
 La planificación de fechas, carga semanal, cobertura y tareas debe usar lógica determinista y validable. La IA puede ayudar a resumir brechas o sugerir prioridades, pero no debe ser la única responsable de calcular fechas ni de garantizar cobertura.
 
